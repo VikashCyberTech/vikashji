@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Babe Ji ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #080510;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 20%, #6e145c55, transparent 40%),
+      radial-gradient(circle at 80% 80%, #bd277755, transparent 40%),
+      linear-gradient(135deg,#080510,#17091e,#090511);
+    z-index: -2;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    color: #ff9ddd;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%,100% { opacity: .2; transform: scale(.7); }
+    50% { opacity: 1; transform: scale(1.3); }
+}
+
+.container {
+    width: 100%;
+    max-width: 550px;
+    margin: auto;
+    padding: 35px 20px 60px;
+}
+
+.tag {
+    color: #ff9ddd;
+    letter-spacing: 4px;
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(35px, 9vw, 58px);
+    background: linear-gradient(90deg,#fff,#ff91d5,#ffd88b,#fff);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+    to { background-position: 200%; }
+}
+
+.subtitle {
+    color: #e7c9df;
+    margin: 15px 0 25px;
+    line-height: 1.7;
+}
+
+.card {
+    background: rgba(255,255,255,.055);
+    border: 1px solid #ff8ad844;
+    border-radius: 25px;
+    padding: 30px 22px;
+    box-shadow: 0 0 35px #ff35bb19;
+    backdrop-filter: blur(15px);
+    margin-top: 25px;
+}
+
+.gift {
+    font-size: 100px;
+    display: inline-block;
+    margin: 20px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 20px #ff4eb9);
+    animation: giftPulse 2s infinite;
+}
+
+@keyframes giftPulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.08) rotate(3deg); }
+}
+
+button {
+    border: none;
+    border-radius: 40px;
+    padding: 15px 30px;
+    background: linear-gradient(90deg,#ff42ad,#a52bff);
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ff42ad66;
+    transition: .3s;
+    margin-top: 15px;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px #ff42ad99;
+}
+
+.hidden {
+    display: none;
+}
+
+.message {
+    color: #f5ddeb;
+    line-height: 2;
+    font-size: 16px;
+    white-space: pre-line;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp 6s linear forwards;
+    z-index: 10;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+.cake {
+    font-size: 100px;
+    animation: cakeGlow 2s infinite alternate;
+}
+
+@keyframes cakeGlow {
+    from { filter: drop-shadow(0 0 5px #ff8acb); }
+    to { filter: drop-shadow(0 0 30px #ff42ad); }
+}
+
+.letter {
+    text-align: left;
+    border-left: 2px solid #ff79c9;
+    padding-left: 18px;
+    margin-top: 20px;
+}
+
+.footer {
+    color: #d6a8cb;
+    margin-top: 35px;
+    font-size: 13px;
+}
+
+.sparkle {
+    color: #ffd88b;
+}
+
+#musicBtn {
+    position: fixed;
+    right: 15px;
+    top: 15px;
+    padding: 12px 17px;
+    font-size: 12px;
+    z-index: 20;
+    margin: 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<button id="musicBtn" onclick="toggleMusic()">🎵 Music ON</button>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+<div class="tag">A Little Surprise For You ❤️</div>
+
+<h1>Happy Birthday</h1>
+<h1>Babe ji💖</h1>
+
+<p class="subtitle">
+Today is a very special day....<br>
+Because it’s my sweetheart’s birthday.
+</p>
+
+<div class="card" id="giftCard">
+
+<p class="sparkle">✨ Something Special Awaits You ✨</p>
+
+<div class="gift" onclick="openGift()">🎁</div>
+
+<p class="subtitle">
+Mere dil se apke liye ek chhota sa surprise...
+</p>
+
+<button onclick="openGift()">Open Your Gift ❤️</button>
+
+</div>
+
+<div class="card hidden" id="welcome">
+
+<h1 style="font-size:35px">Surprise! 🎉</h1>
+
+<div style="font-size:70px;margin:20px">💖🎊🌹</div>
+
+<p class="message">
+Happy Birthday meri jaan! ❤️
+Apki smile meri duniya hai, 
+Aur main dua karta hoon ki tum hamesha aise hi khush raho.
+apke saath har din special lagta hai, 
+par aaj ka din sabse khaas hai.
+Happy Birthday once again! 🎂✨
+</p>
+
+<button onclick="showLetter()">Read My Heart 💌</button>
+
+</div>
+
+<div class="card hidden" id="letter">
+
+<div style="font-size:65px">💌</div>
+
+<h1 style="font-size:35px">Dear Madam ji💖</h1>
+
+<div class="letter message">
+
+Happy Birthday to someone truly special! ✨💖
+Aaj ke din bas itna kehna chahta hoon ki aapki ek smile sab kuch khoobsurat bana deti hai,
+aur main chahta hoon ki wo smile hamesha barkarar rahe.
+Aap meri zindagi mein ek bahut khaas jagah rakhti hain.
+Meri yahi wish hai ki aap apne har sapne ko sach karein aur poore confidence ke saath aage badhein. 
+Dooriyan chahe jitni bhi hon, meri best wishes aur mera pyaar aaj bhi aur hamesha aapke saath hai.
+Hamesha khush rahiye aur muskurate rahiye ❤️
+With lots of love,
+Vikas ❤️
+
+</div>
+<link href="https://googleapis.com" rel="stylesheet">
+
+<style>
+  .letter.message {
+    font-family: 'Dancing Script', cursive;
+    font-size: 24px;
+    line-height: 1.6;
+  }
+</style>
+
+
+<button onclick="showCake()">Birthday Cake 🎂</button>
+
+</div>
+
+<div class="card hidden" id="cake">
+
+<div class="cake">🎂</div>
+
+<h1 style="font-size:34px">Make A Wish!</h1>
+
+<p class="subtitle">
+Babe ji💖, aankhein band karke<br>
+ek beautiful wish maango ✨
+</p>
+
+<button onclick="celebrate()">Blow The Candles 🕯️</button>
+
+</div>
+
+<div class="card hidden" id="final">
+
+<h1 style="font-size:38px">Happy Birthday ❤️</h1>
+
+<div style="font-size:75px;margin:20px">
+🎉💖🎉
+</div>
+
+<p class="message">
+May your smile shine brighter
+than every star in the sky.
+
+Stay happy.
+Stay beautiful.
+Keep smiling.
+
+You deserve all the happiness
+in the world. ❤️
+</p>
+
+<h1 style="font-size:35px;margin-top:25px">
+With Love, Vikas 💕
+</h1>
+
+<p class="subtitle">
+A little surprise made just for you.
+</p>
+
+</div>
+
+<div class="footer">
+Made with ❤️ especially for my sweetheart<br>
+A birthday she will always remember ✨
+</div>
+
+</div>
+
+<script>
+
+const stars = document.getElementById("stars");
+
+for(let i=0;i<60;i++){
+    let star = document.createElement("div");
+    star.className="star";
+    star.innerHTML="✦";
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    star.style.fontSize=(8+Math.random()*15)+"px";
+    star.style.animationDelay=Math.random()*3+"s";
+    stars.appendChild(star);
+}
+
+function hearts(){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML=["❤️","💖","💕","✨","🌸"][Math.floor(Math.random()*5)];
+    h.style.left=Math.random()*100+"%";
+    h.style.fontSize=(18+Math.random()*25)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+}
+
+setInterval(hearts,500);
+
+function show(id){
+    document.getElementById(id).classList.remove("hidden");
+    document.getElementById(id).scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+}
+
+function openGift(){
+    show("welcome");
+    burst();
+}
+
+function showLetter(){
+    show("letter");
+    burst();
+}
+
+function showCake(){
+    show("cake");
+}
+
+function celebrate(){
+    show("final");
+    burst();
+    for(let i=0;i<50;i++){
+        setTimeout(burst, i*70);
+    }
+}
+
+function burst(){
+    let e=document.createElement("div");
+    e.innerHTML=["💖","🎉","✨","💕","🌹"][Math.floor(Math.random()*5)];
+    e.style.position="fixed";
+    e.style.left=Math.random()*100+"vw";
+    e.style.top=Math.random()*100+"vh";
+    e.style.fontSize=(20+Math.random()*30)+"px";
+    e.style.pointerEvents="none";
+    e.style.zIndex="100";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),1800);
+}
+
+// vikascybertech.
+// js.
+
+let audioContext;
+let musicTimer;
+let musicOn=false;
+
+function toggleMusic(){
+    if(!audioContext){
+        audioContext=new (window.AudioContext||window.webkitAudioContext)();
+    }
+
+    if(audioContext.state==="suspended"){
+        audioContext.resume();
+    }
+
+    musicOn=!musicOn;
+
+    document.getElementById("musicBtn").innerText=
+        musicOn?"🎵 Music OFF":"🎵 Music ON";
+
+    if(musicOn){
+        playMusic();
+    }else{
+        clearTimeout(musicTimer);
+    }
+}
+
+function playMusic(){
+    if(!musicOn)return;
+
+    const notes=[523.25,659.25,783.99,659.25,587.33,698.46];
+
+    let freq=notes[Math.floor(Math.random()*notes.length)];
+
+    let osc=audioContext.createOscillator();
+    let gain=audioContext.createGain();
+
+    osc.type="sine";
+    osc.frequency.value=freq;
+
+    gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.07,audioContext.currentTime+0.1);
+    gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+0.7);
+
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+
+    osc.start();
+    osc.stop(audioContext.currentTime+0.8);
+
+    musicTimer=setTimeout(playMusic,650);
+}
+
+</script>
+
+</body>
+</html>
